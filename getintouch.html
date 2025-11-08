@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Get in Touch | Huzaifa Khan</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<style>
+/* ----------------------------
+   Global Styles
+---------------------------- */
+:root{
+  --cyan: #00ffff;
+  --mag: #bb00ff;
+  --bg1: #0a0a0a;
+  --bg2: #1b0033;
+}
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top left, var(--bg1), var(--bg2), #000);
+  color: #f0f0f0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ----------------------------
+   Navbar
+---------------------------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: rgba(0,0,0,0.6);
+  border-bottom: 1px solid rgba(0,255,255,0.12);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.navbar .logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  color: var(--cyan);
+  text-shadow: 0 0 12px var(--cyan);
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--cyan);
+  margin-left: 20px;
+  font-weight: 600;
+  transition: color .25s, text-shadow .25s;
+}
+.nav-links a:hover{ color: var(--mag); text-shadow: 0 0 8px var(--mag), 0 0 14px var(--cyan); }
+
+/* ----------------------------
+   Contact Section
+---------------------------- */
+.contact-section {
+  display: flex;
+  gap: 50px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 70px 40px;
+  animation: fadeInRise 1.2s ease forwards;
+}
+
+/* Left Column */
+.contact-text{
+  flex: 1;
+  min-width: 280px;
+}
+.contact-text h1{
+  font-family:'Orbitron',sans-serif;
+  color: var(--cyan);
+  font-size: 42px;
+  margin: 0 0 18px;
+  line-height:1.15;
+  text-shadow: 0 0 18px var(--cyan), 0 0 36px var(--mag);
+}
+.contact-text p{
+  color: #d9d9d9;
+  margin-bottom: 22px;
+}
+.contact-links{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.contact-links a{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--cyan);
+  text-decoration:none;
+  font-weight:600;
+  transition: color .25s, transform .15s;
+}
+.contact-links a i{ font-size:22px; transition: transform .25s;}
+.contact-links a:hover{ color:var(--mag); }
+.contact-links a:hover i{ transform: rotate(8deg) scale(1.12); color:var(--mag); }
+
+/* Right Column: image + form */
+.contact-image{
+  flex: 1;
+  min-width: 300px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+}
+.contact-image img{
+  width:100%;
+  max-width:360px;
+  height:220px;
+  object-fit:cover;
+  border-radius:16px;
+  border:2px solid var(--cyan);
+  box-shadow: 0 0 25px var(--cyan), 0 0 15px var(--mag);
+  transition: transform .4s, box-shadow .4s;
+}
+.contact-image img:hover{ transform: scale(1.03) rotate(.6deg); box-shadow: 0 0 36px var(--mag), 0 0 25px var(--cyan); }
+
+/* ----------------------------
+   Contact Form (neat, under image)
+---------------------------- */
+.contact-form{
+  width:100%;
+  max-width:360px;
+  background: rgba(255,255,255,0.03);
+  border:1px solid rgba(0,255,255,0.12);
+  border-radius:12px;
+  padding:14px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+
+}
+.contact-form h3{
+  margin:6px 0 10px;
+  font-family:'Orbitron',sans-serif;
+  font-size:18px;
+  color:var(--cyan);
+  text-shadow: 0 0 10px var(--cyan);
+  text-align:left;
+  padding-left:6px;
+}
+.form-row{ display:flex; gap:10px; margin-bottom:10px; }
+.form-row .half{ flex:1; }
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea{
+  width:100%;
+  background:#070707;
+  color:var(--cyan);
+  border:1px solid rgba(0,255,255,0.12);
+  padding:10px;
+  border-radius:8px;
+  outline:none;
+  font-family:inherit;
+}
+.contact-form textarea{ height:84px; resize:none; }
+.contact-form .stars{ display:flex; gap:8px; margin:8px 0 10px; }
+.contact-form .stars i{ font-size:20px; color:#333; cursor:pointer; transition:all .18s; }
+.contact-form .stars i.active{ color:var(--cyan); text-shadow: 0 0 8px var(--cyan), 0 0 18px var(--mag); transform:scale(1.15); }
+.contact-form button{
+  width:100%;
+  background:var(--cyan);
+  color:#000;
+  padding:10px 12px;
+  border:none;
+  border-radius:8px;
+  font-weight:700;
+  letter-spacing:0.6px;
+  cursor:pointer; font-family:'Orbitron',sans-serif;
+  transition: background .2s, box-shadow .2s;
+}
+.contact-form button:hover{ background:#00dede; box-shadow: 0 0 20px var(--cyan); }
+.contact-form .thank-msg{
+  display:none; margin-top:10px; color:#00ffcc; text-shadow:0 0 8px var(--cyan);
+  font-weight:600; text-align:center;
+}
+
+/* ----------------------------
+   Utilities + Animations
+---------------------------- */
+@keyframes fadeInRise{ from{ opacity:0; transform:translateY(30px);} to{opacity:1; transform:none;} }
+@media (max-width:1024px){
+  .contact-section{ flex-direction:column; align-items:center; padding:40px 24px; }
+  .contact-image{ order: 2; }
+  .contact-text{ order: 1; text-align:center; }
+  .contact-form{ max-width:420px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">Huzaifa Khan</div>
+  <div class="nav-links">
+    <a href="./index.html">Home</a>
+    <a href="#contact">Get in Touch</a>
+  </div>
+</nav>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+
+  <!-- Left Side -->
+  <div class="contact-text">
+    <h1>Get in Touch<br>with Me</h1>
+    <p>Feel free to connect — I check messages regularly and respond quickly. Use WhatsApp for faster replies or drop a message below.</p>
+
+    <div class="contact-links">
+      <a href="https://wa.me/923034750866" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i> +92 3034750866
+      </a>
+
+      <a href="https://instagram.com/huzaifakhan42730" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-instagram"></i> @huzaifakhan42730
+      </a>
+
+      <a href="https://www.linkedin.com/in/huzaifa-khan-57a372385" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-linkedin"></i> Huzaifa Khan
+      </a>
+    </div>
+  </div>
+
+  <!-- Right Side: Image + Form -->
+  <div class="contact-image">
+    <img src="sixth.jpg" alt="Huzaifa Khan">
+
+    <!-- Contact / Feedback Form (Formspree) -->
+    <form id="feedbackForm" class="contact-form" action="https://formspree.io/f/manawqgd" method="POST">
+      <h3>Feedback</h3>
+
+      <div class="form-row">
+        <div class="half"><input type="text" name="name" placeholder="Your name" /></div>
+        <div class="half"><input type="email" name="email" placeholder="Your email" required /></div>
+      </div>
+
+      <div class="stars" id="formStars">
+        <i class="fa-solid fa-star" data-value="1"></i>
+        <i class="fa-solid fa-star" data-value="2"></i>
+        <i class="fa-solid fa-star" data-value="3"></i>
+        <i class="fa-solid fa-star" data-value="4"></i>
+        <i class="fa-solid fa-star" data-value="5"></i>
+      </div>
+
+      <textarea name="message" placeholder="Your message..." required></textarea>
+      <input type="hidden" name="rating" id="ratingInput" value="">
+
+      <button type="submit">Send</button>
+      <div class="thank-msg" id="thankMsg">💎 Thank you — I appreciate your feedback!</div>
+    </form>
+  </div>
+
+</section>
+
+<!-- Back to Home -->
+<a href="./index.html" class="back-btn" style="display:block; text-align:center; margin:36px auto; color:var(--cyan); text-decoration:none; border:2px solid var(--cyan); padding:10px 20px; border-radius:8px; width:fit-content;">← Back to Home</a>
+
+<script>
+/* star rating for the form */
+const stars = document.querySelectorAll('#formStars i');
+const ratingInput = document.getElementById('ratingInput');
+stars.forEach((star, idx) => {
+  star.addEventListener('click', () => {
+    const val = star.getAttribute('data-value');
+    ratingInput.value = val;
+    stars.forEach((s,i)=> s.classList.toggle('active', i < val));
+  });
+});
+
+/* Formspree submit with inline thank-you */
+const form = document.getElementById('feedbackForm');
+const thank = document.getElementById('thankMsg');
+const submitBtn = form.querySelector('button');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = new FormData(form);
+
+  // simple visual guard for rating if you want it required
+  // if (!data.get('rating')) { alert('Please choose a rating'); return; }
+
+  // send to Formspree
+  try {
+    const res = await fetch(form.action, {
+      method: form.method,
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (res.ok) {
+      form.reset();
+      ratingInput.value = '';
+      stars.forEach(s=>s.classList.remove('active'));
+      thank.style.display = 'block';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitted';
+      // subtle animation
+      thank.style.opacity = '0';
+      setTimeout(()=> { thank.style.opacity = '1'; }, 20);
+
+    } else {
+      const body = await res.json();
+      alert((body && body.error) ? body.error : 'Submission failed — try again');
+    }
+  } catch (err) {
+    alert('Network error — please try again later.');
+  }
+});
+</script>
+
+</body>
+</html>

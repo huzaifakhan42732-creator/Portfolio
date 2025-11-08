@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education | Huz Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins&display=swap" rel="stylesheet">
+<style>
+/* ---------------------------
+   GLOBAL STYLES
+---------------------------- */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #ffffff;
+  background: linear-gradient(135deg, #000000, #1a1a1a);
+  overflow-x: hidden;
+}
+
+/* ---------------------------
+   HEADER
+---------------------------- */
+header {
+  text-align: center;
+  padding: 100px 20px 50px;
+}
+
+header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 50px;
+  color: #00ffff;
+  text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
+  animation: glowIn 1.5s ease;
+}
+
+header p {
+  color: #ccc;
+  font-size: 18px;
+  margin-top: 10px;
+  animation: fadeIn 1.5s ease;
+}
+
+/* ---------------------------
+   TIMELINE
+---------------------------- */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 40px 20px;
+}
+
+.card {
+  background: rgba(0, 0, 0, 0.45);
+  border: 2px solid #00ffff;
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+  padding: 25px;
+  width: 80%;
+  max-width: 750px;
+  position: relative;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+.card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 35px #bb00ff;
+}
+
+.card h2 {
+  color: #00ffff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.card h3 {
+  color: #bb00ff;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.card p {
+  color: #d9d9d9;
+  font-size: 15px;
+}
+
+/* ---------------------------
+   IMAGE GALLERY
+---------------------------- */
+.gallery {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 60px;
+  padding-bottom: 50px;
+}
+
+.gallery img {
+  width: 250px;
+  height: 180px;
+  border-radius: 10px;
+  border: 3px solid #00ffff;
+  object-fit: cover;
+  box-shadow: 0 0 25px #00ffff;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 35px #bb00ff;
+}
+
+/* ---------------------------
+   FUTURE SECTION
+---------------------------- */
+.future {
+  text-align: center;
+  padding: 80px 20px;
+  background: radial-gradient(circle at center, #111 0%, #000 100%);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.future h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 36px;
+  color: #00ffff;
+  text-shadow: 0 0 20px #00ffff;
+  margin-bottom: 20px;
+}
+
+.future p {
+  font-size: 17px;
+  color: #d9d9d9;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ---------------------------
+   BACK BUTTON
+---------------------------- */
+.back-btn {
+  display: inline-block;
+  margin: 50px auto;
+  padding: 12px 35px;
+  font-size: 16px;
+  color: #00ffff;
+  text-decoration: none;
+  border: 2px solid #00ffff;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 0 15px #00ffff;
+}
+
+.back-btn:hover {
+  background: #00ffff;
+  color: #000;
+  box-shadow: 0 0 35px #00ffff, 0 0 55px #00ffff;
+  transform: scale(1.05);
+}
+
+/* ---------------------------
+   FOOTER
+---------------------------- */
+footer {
+  text-align: center;
+  padding: 25px 0;
+  color: #bfbfbf;
+  font-size: 14px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+footer span {
+  color: #bb00ff;
+  text-shadow: 0 0 10px #bb00ff;
+}
+
+/* ---------------------------
+   ANIMATIONS
+---------------------------- */
+@keyframes glowIn {
+  0% { opacity: 0; text-shadow: 0 0 0 #00ffff; }
+  100% { opacity: 1; text-shadow: 0 0 20px #00ffff; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------------------------
+   RESPONSIVE DESIGN
+---------------------------- */
+@media (max-width: 768px) {
+  header h1 { font-size: 38px; }
+  .card { width: 90%; }
+  .gallery img { width: 90%; height: auto; }
+}
+.baty{
+    text-align:center;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>My Education Journey</h1>
+  <p>From discipline to dreams — a path leading towards global excellence.</p>
+</header>
+
+<section class="timeline">
+  <div class="card"><h2> (GCCK) Garison Cadet College Kohat  (2022-25)</h2><h3>Grades 8 – 10</h3><p>Learned discipline, leadership, and teamwork — foundations that shaped both character and ambition.</p></div>
+  <div class="card"><h2>Government College University(GCU)  (2025-27)</h2><h3>Grades 11 – 12</h3><p>Studying in GCU, 11th grade, building analytical and creative skills through coding and scientific thinking.".</p></div>
+  <div class="card"><h2>NexSkill Arfa Tower</h2><h3>Professional Course — Web Development</h3><p>Hands-on learning in HTML, CSS, JavaScript,React,MongoDB,EXpress and Node.js. Built live projects and developed full-stack confidence.</p></div>
+  <div class="card"><h2>Stanford University (Inshallah)</h2><h3>Future Vision</h3><p>Aiming to pursue Computer Science at Stanford — to learn innovation from the heart of Silicon Valley.</p></div>
+  <div class="card"><h2>Massachusetts Institute of Technology (MIT) (Inshallah)</h2><h3>Future Dream</h3><p>MIT — the temple of technology. My ultimate dream: to contribute in AI, cybersecurity, and futuristic tech from MIT labs.</p></div>
+</section>
+
+<section class="gallery">
+  <img src="garison.png" alt="Cadet College">
+  <img src="gcu.png" alt="GCU Lahore">
+  <img src="arfa.png" alt="Araf Tower">
+  <img src="stanford.png" alt="Stanford University">
+  <img src="mit.png" alt="MIT Campus">
+</section>
+
+<section class="future">
+  <h2>Future Vision 🌍</h2>
+  <p>Inshallah, my journey will continue beyond borders — learning from global leaders, collaborating with innovators, and building technologies that make life smarter, safer, and more meaningful.</p>
+</section>
+
+<div class="baty">
+  <a href="../index.html" class="back-btn">Back to Home</a>
+
+</div>
+
+<footer>
+  © 2025 <span>Huzaifa KHAN</span> | Dream. Build. Achieve. 🚀
+</footer>
+
+<script>
+  // Scroll animation for cards
+  const cards = document.querySelectorAll('.card');
+  window.addEventListener('scroll', () => {
+    const trigger = window.innerHeight * 0.85;
+    cards.forEach(card => {
+      const rect = card.getBoundingClientRect();
+      if (rect.top < trigger) card.classList.add('visible');
+    });
+  });
+</script>
+
+</body>
+</html>

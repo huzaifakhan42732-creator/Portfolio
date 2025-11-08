@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills | Huzaifa Khan</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<style>
+/* ----------------------------
+   Global Styles
+---------------------------- */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top left, #0a0a0a, #1b0033, #000);
+  color: #f0f0f0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ----------------------------
+   Navbar
+---------------------------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: rgba(0,0,0,0.6);
+  border-bottom: 1px solid rgba(0,255,255,0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  color: #00ffff;
+  text-shadow: 0 0 15px #00ffff;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #00ffff;
+  margin-left: 25px;
+  font-weight: 600;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #bb00ff;
+  text-shadow: 0 0 10px #bb00ff, 0 0 20px #00ffff;
+}
+
+/* ----------------------------
+   Skills Section
+---------------------------- */
+.skills-section {
+  padding: 80px 50px;
+  text-align: center;
+}
+
+.skills-section h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 42px;
+  color: #00ffff;
+  text-shadow: 0 0 20px #00ffff, 0 0 40px #bb00ff;
+  margin-bottom: 50px;
+}
+
+/* 3 skills per row on desktop */
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  justify-items: center;
+  align-items: center;
+}
+
+/* Individual skill cards */
+.skill-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(0,255,255,0.2);
+  border-radius: 15px;
+  padding: 20px;
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 0 15px rgba(0,255,255,0.1);
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeInRise 0.8s forwards;
+}
+
+.skill-card:nth-child(1){ animation-delay: 0s; }
+.skill-card:nth-child(2){ animation-delay: 0.1s; }
+.skill-card:nth-child(3){ animation-delay: 0.2s; }
+.skill-card:nth-child(4){ animation-delay: 0.3s; }
+.skill-card:nth-child(5){ animation-delay: 0.4s; }
+.skill-card:nth-child(6){ animation-delay: 0.5s; }
+.skill-card:nth-child(7){ animation-delay: 0.6s; }
+.skill-card:nth-child(8){ animation-delay: 0.7s; }
+.skill-card:nth-child(9){ animation-delay: 0.8s; }
+
+.skill-card i {
+  font-size: 36px;
+  color: #00ffff;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.skill-card p {
+  margin: 0;
+  font-weight: 600;
+  color: #f0f0f0;
+}
+
+.skill-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 0 35px #bb00ff;
+}
+
+.skill-card:hover i {
+  transform: rotate(10deg) scale(1.2);
+  color: #bb00ff;
+}
+
+/* ----------------------------
+   Back Button
+---------------------------- */
+.back-btn {
+  display: block;
+  text-align: center;
+  margin: 60px auto;
+  width: fit-content;
+  color: #00ffff;
+  border: 2px solid #00ffff;
+  padding: 12px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: #00ffff;
+  color: #000;
+  box-shadow: 0 0 25px #00ffff;
+}
+
+/* ----------------------------
+   Animations
+---------------------------- */
+@keyframes fadeInRise {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ----------------------------
+   Responsive
+---------------------------- */
+@media (max-width: 1024px) {
+  /* Tablets: 2 per row */
+  .skills-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Phones: 1 per row */
+  .skills-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">Huzaifa Khan</div>
+  <div class="nav-links">
+    <a href="./index.html">Home</a>
+    <a href="project/project.html">Projects</a>
+    <a href="#skills">Skills</a>
+  </div>
+</nav>
+
+<!-- Skills Section -->
+<section class="skills-section" id="skills">
+  <h1>💻 My Skills</h1>
+  <div class="skills-container">
+    <div class="skill-card">
+      <i class="fab fa-html5"></i>
+      <p>HTML</p>
+    </div>
+    <div class="skill-card">
+      <i class="fab fa-css3-alt"></i>
+      <p>CSS</p>
+    </div>
+    <div class="skill-card">
+      <i class="fab fa-js-square"></i>
+      <p>JavaScript</p>
+    </div>
+    <div class="skill-card">
+      <i class="fab fa-react"></i>
+      <p>React.js</p>
+    </div>
+    <div class="skill-card">
+      <i class="fab fa-node"></i>
+      <p>Node.js</p>
+    </div>
+    <div class="skill-card">
+      <i class="fas fa-server"></i>
+      <p>Express.js</p>
+    </div>
+    <div class="skill-card">
+      <i class="fas fa-database"></i>
+      <p>MongoDB</p>
+    </div>
+    <div class="skill-card">
+      <i class="fab fa-bootstrap"></i>
+      <p>Rect Bootstrap</p>
+    </div>
+    <div class="skill-card">
+      <i class="fab fa-bootstrap"></i>
+      <p> Bootstrap</p>
+    </div>
+  </div>
+</section>
+
+<!-- Back to Home -->
+<a href="./index.html" class="back-btn">← Back to Home</a>
+
+</body>
+</html>

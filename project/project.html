@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | Huzaifa Khan</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins&display=swap" rel="stylesheet">
+<style>
+/* ----------------------------
+   Global Styles
+---------------------------- */
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top left, #0a0a0a, #1b0033, #000);
+  color: #f0f0f0;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ----------------------------
+   Header
+---------------------------- */
+h1 {
+  text-align: center;
+  font-family: 'Orbitron', sans-serif;
+  color: #00ffff;
+  text-shadow: 0 0 20px #00ffff, 0 0 40px #bb00ff;
+  margin-top: 80px;
+  font-size: 42px;
+  letter-spacing: 2px;
+  animation: fadeDown 1.5s ease-out;
+}
+
+@keyframes fadeDown {
+  0% { opacity: 0; transform: translateY(-40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ----------------------------
+   Project Grid
+---------------------------- */
+.projects-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  padding: 60px 80px;
+  animation: fadeIn 1.5s ease;
+}
+
+.project-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.1);
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 180deg, #00ffff, #bb00ff, #00ffff);
+  filter: blur(80px);
+  opacity: 0.05;
+  z-index: 0;
+}
+
+.project-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 0 35px #bb00ff;
+}
+
+.project-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-bottom: 2px solid #00ffff;
+}
+
+.project-card h2 {
+  color: #00ffff;
+  font-family: 'Orbitron', sans-serif;
+  margin: 15px 0 5px;
+  font-size: 22px;
+}
+
+.project-card p {
+  color: #d9d9d9;
+  font-size: 15px;
+  margin: 10px 20px;
+  line-height: 1.5;
+}
+
+/* ----------------------------
+   Project Description "Read More"
+---------------------------- */
+.project-description {
+  max-width: 100%;
+  margin: 10px 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #d9d9d9;
+  position: relative;
+}
+
+.project-description p {
+  display: -webkit-box;
+  -webkit-line-clamp: 6; /* show 6 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.3s ease;
+}
+
+.project-description p.expanded {
+  -webkit-line-clamp: unset; /* show full text */
+  overflow: visible;
+}
+
+.readMoreBtn {
+  display: block;
+  margin: 10px auto 0;
+  background: #00ffff;
+  color: #000;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.readMoreBtn:hover {
+  background: #bb00ff;
+  color: #fff;
+  box-shadow: 0 0 15px #bb00ff;
+  cursor: pointer;
+}
+
+/* ----------------------------
+   Project Links
+---------------------------- */
+.project-links {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.project-links a {
+  text-decoration: none;
+  color: #000;
+  background: #00ffff;
+  padding: 8px 15px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.project-links a:hover {
+  background: #bb00ff;
+  color: #fff;
+  box-shadow: 0 0 15px #bb00ff;
+  cursor: pointer;
+}
+
+/* ----------------------------
+   Back Button + Footer
+---------------------------- */
+.back-btn {
+  display: block;
+  text-align: center;
+  margin: 40px auto;
+  width: fit-content;
+  color: #00ffff;
+  border: 2px solid #00ffff;
+  padding: 10px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.back-btn:hover {
+  background: #00ffff;
+  color: #000;
+  box-shadow: 0 0 20px #00ffff;
+}
+
+footer {
+  text-align: center;
+  color: #aaa;
+  padding: 25px 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 14px;
+  background: rgba(0, 0, 0, 0.3);
+  margin-top: 40px;
+}
+
+/* ----------------------------
+   Animations
+---------------------------- */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ----------------------------
+   Responsive
+---------------------------- */
+@media (max-width: 768px) {
+  .projects-container {
+    padding: 30px 20px;
+  }
+  h1 {
+    font-size: 32px;
+    margin-top: 50px;
+  }
+}
+</style>
+</head>
+<body>
+
+<h1>✨ Featured Projects ✨</h1>
+
+<div class="projects-container">
+
+  <!-- InfoSphere Project -->
+  <div class="project-card">
+    <img src="blog.png" alt="InfoSphere">
+    <h2>InfoSphere 🌐</h2>
+    <div class="project-description">
+      <p>
+        InfoSphere 🌐 is a frontend-only multi-topic blog platform designed to showcase content across various domains such as technology 💻, sports 🏏, economy 💹, lifestyle 🌿, and more. Built with HTML, CSS, and JavaScript, the platform emphasizes clean layouts, responsive design, and interactive UI elements, making it a polished example of modern frontend development.
+      </p>
+      <button class="readMoreBtn">Read More</button>
+    </div>
+    <div class="project-links">
+      <a href="http://paktrend.netlify.app" target="_blank" rel="noopener noreferrer">Live Demo</a>
+      <a href="https://github.com/huzaifakhan42732-creator/Pak-Trends" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+
+  <!-- CricketBot Project -->
+  <div class="project-card">
+    <img src="chatbot.png" alt="CricketBot">
+    <h2>CricketBot 🤖🏏</h2>
+    <div class="project-description">
+      <p>
+        CricketBot 🤖🏏 is an interactive frontend chatbot designed to answer cricket-related queries using HTML, CSS, JavaScript, and a public cricket API. It provides users with match schedules, player information, team details, and general cricket knowledge 🏏, offering an engaging and intuitive user experience. Note: This version does not include 2025 stats. The project emphasizes clean UI, responsive design, and seamless interaction.
+      </p>
+      <button class="readMoreBtn">Read More</button>
+    </div>
+    <div class="project-links">
+      <a href="https://cosmic-biscochitos-0ffae8.netlify.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+      <a href="https://github.com/huzaifakhan42732-creator/chat-bot-cricket" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+
+  <!-- Weather Checker Project -->
+  <div class="project-card">
+    <img src="weather.png" alt="Weather Checker">
+    <h2>🌤️ Weather Checker</h2>
+    <div class="project-description">
+      <p>
+        The Weather Checker App is a responsive and user-friendly web application built using HTML, CSS, and JavaScript that allows users to quickly find real-time weather information for cities worldwide. The app fetches data from a public weather API and displays key details such as temperature, humidity, wind speed, and a concise description of weather conditions. It dynamically updates icons or backgrounds to match the current weather, providing an intuitive and visually appealing experience. Fully responsive, it works seamlessly on desktop, tablet, and mobile devices, making it perfect for users on any platform. This project demonstrates API integration, dynamic DOM manipulation, and frontend development skills.
+      </p>
+      <button class="readMoreBtn">Read More</button>
+    </div>
+    <div class="project-links">
+      <a href="https://polite-frangollo-5bb162.netlify.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+      <a href="https://github.com/yourusername/todo" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+  
+<div class="project-card">
+    <img src="weather.png" alt="Weather Checker">
+    <h2>🌤️ Weather Checker</h2>
+    <div class="project-description">
+      <p>
+        The Weather Checker App is a responsive and user-friendly web application built using HTML, CSS, and JavaScript that allows users to quickly find real-time weather information for cities worldwide. The app fetches data from a public weather API and displays key details such as temperature, humidity, wind speed, and a concise description of weather conditions. It dynamically updates icons or backgrounds to match the current weather, providing an intuitive and visually appealing experience. Fully responsive, it works seamlessly on desktop, tablet, and mobile devices, making it perfect for users on any platform. This project demonstrates API integration, dynamic DOM manipulation, and frontend development skills.
+      </p>
+      <button class="readMoreBtn">Read More</button>
+    </div>
+    <div class="project-links">
+      <a href="https://polite-frangollo-5bb162.netlify.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+      <a href="https://github.com/yourusername/todo" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <img src="weather.png" alt="Weather Checker">
+    <h2>🌤️ Weather Checker</h2>
+    <div class="project-description">
+      <p>
+        The Weather Checker App is a responsive and user-friendly web application built using HTML, CSS, and JavaScript that allows users to quickly find real-time weather information for cities worldwide. The app fetches data from a public weather API and displays key details such as temperature, humidity, wind speed, and a concise description of weather conditions. It dynamically updates icons or backgrounds to match the current weather, providing an intuitive and visually appealing experience. Fully responsive, it works seamlessly on desktop, tablet, and mobile devices, making it perfect for users on any platform. This project demonstrates API integration, dynamic DOM manipulation, and frontend development skills.
+      </p>
+      <button class="readMoreBtn">Read More</button>
+    </div>
+    <div class="project-links">
+      <a href="https://polite-frangollo-5bb162.netlify.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+      <a href="https://github.com/yourusername/todo" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <img src="weather.png" alt="Weather Checker">
+    <h2>🌤️ Weather Checker</h2>
+    <div class="project-description">
+      <p>
+        The Weather Checker App is a responsive and user-friendly web application built using HTML, CSS, and JavaScript that allows users to quickly find real-time weather information for cities worldwide. The app fetches data from a public weather API and displays key details such as temperature, humidity, wind speed, and a concise description of weather conditions. It dynamically updates icons or backgrounds to match the current weather, providing an intuitive and visually appealing experience. Fully responsive, it works seamlessly on desktop, tablet, and mobile devices, making it perfect for users on any platform. This project demonstrates API integration, dynamic DOM manipulation, and frontend development skills.
+      </p>
+      <button class="readMoreBtn">Read More</button>
+    </div>
+    <div class="project-links">
+      <a href="https://polite-frangollo-5bb162.netlify.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+      <a href="https://github.com/yourusername/todo" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+
+</div>
+
+<a href="../index.html" class="back-btn">← Back to Home</a>
+
+<footer>
+  © 2025 Huzaifa Khan — Designed with Neon Precision 💎
+</footer>
+
+<script>
+// Apply "Read More" toggle to all project descriptions
+document.querySelectorAll('.readMoreBtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const desc = btn.previousElementSibling; // paragraph
+    desc.classList.toggle('expanded');
+    btn.textContent = desc.classList.contains('expanded') ? 'Read Less' : 'Read More';
+  });
+});
+</script>
+
+</body>
+</html>

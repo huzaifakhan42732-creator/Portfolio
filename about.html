@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me | Huzaifa KHAN</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        color: #ffffff;
+        background: linear-gradient(135deg, #737373, #474545);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        animation: fadeIn 1.2s ease-in;
+    }
+
+    .container {
+        width: 80%;
+        max-width: 1000px;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 40px 60px;
+        border-radius: 20px;
+        box-shadow: 0 0 25px #00ffff;
+        display: flex;
+        align-items: center;
+        gap: 40px;
+
+        animation: slideUp 1.5s ease-out;
+    }
+
+    .container img {
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        border: 3px solid #bb00ff;
+        box-shadow: 0 0 30px #bb00ff;
+        object-fit: cover;
+        animation: float 4s ease-in-out infinite;
+    }
+
+    .text {
+        flex: 1;
+    }
+
+    .text h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 42px;
+        color: #00ffff;
+        text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+        margin-bottom: 15px;
+    }
+
+    .text h3 {
+        color: #bb00ff;
+        margin-bottom: 20px;
+        font-size: 22px;
+    }
+
+    .text p {
+        color: #d9d9d9;
+        font-size: 17px;
+        line-height: 1.7;
+    }
+
+    .back-btn {
+        position: fixed;
+        top: 25px;
+        left: 30px;
+        color: #00ffff;
+        font-weight: 600;
+        text-decoration: none;
+        border: 2px solid #00ffff;
+        padding: 8px 15px;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+        background: transparent;
+    }
+
+    .back-btn:hover {
+        background: #00ffff;
+        color: #000;
+        box-shadow: 0 0 15px #00ffff, 0 0 25px #00ffff;
+    }
+
+    @keyframes fadeIn {
+        0% { opacity: 0; }
+        100% { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+        0% { transform: translateY(60px); opacity: 0; }
+        100% { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            flex-direction: column;
+            text-align: center;
+            padding: 30px;
+        }
+        .container img {
+            width: 180px;
+            height: 180px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<a href="index.html" class="back-btn">← Back</a>
+
+<div class="container">
+    <img src="fourth.jpg" alt="Huzaifa Khan">
+    <div class="text">
+        <h1>About Me</h1>
+        <h3>Creative Developer | Ethical Hacker | Visionary Thinker</h3>
+        <p>
+            Hi, I’m <b>Huzaifa KHAN</b> — a passionate developer driven by creativity and precision.  
+            I love turning complex ideas into elegant, functional, and visually stunning websites.  
+            My journey blends design, cybersecurity, and logic — helping me craft experiences that are not only secure but unforgettable.  
+            <br><br>
+            Every project I work on reflects a mix of innovation, code, and creativity — all powered by a deep curiosity for how things work.
+        </p>
+    </div>
+</div>
+
+</body>
+</html>
